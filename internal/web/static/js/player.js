@@ -403,6 +403,13 @@ function nextPlayableIndex(after) {
 function chapterIndexAt(ms) {
   return Math.max(0, book.chapters.findLastIndex((c) => c.start <= ms));
 }
+function currentChapterIndex() {
+  if (NATIVE && book && audio.nativeBookId === book.id) {
+    const idx = audio.chapterIdx;
+    if (Number.isInteger(idx) && idx >= 0 && idx < book.chapters.length) return idx;
+  }
+  return chapterIndexAt(bookPosition());
+}
 
 // ---- Controls: loading files, seeking, playing ----
 
